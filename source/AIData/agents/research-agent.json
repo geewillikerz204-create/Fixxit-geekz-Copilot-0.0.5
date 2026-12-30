@@ -1,0 +1,9 @@
+{
+  "agent": "research-agent",
+  "enabled": true,
+  "capabilities": [
+    "web_research",
+    "document_analysis",
+    "source_verification"
+  ]
+}

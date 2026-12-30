@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fixxit-geekz.local/schemas/installer-config.schema.json",
+  "title": "Fixxit-Geekz installer preferences",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "installLocation": { "type": "string", "minLength": 3, "maxLength": 240 },
+    "components": { "type": "array", "uniqueItems": true, "items": { "type": "string" } },
+    "autoCheck": { "type": "boolean" },
+    "checkOnStartup": { "type": "boolean" },
+    "checkIntervalDays": { "type": "integer", "minimum": 1, "maximum": 90 },
+    "updateFeedUrl": { "type": "string", "format": "uri", "pattern": "^https://" }
+  }
+}

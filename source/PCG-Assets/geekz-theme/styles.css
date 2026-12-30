@@ -1,0 +1,29 @@
+:root {
+  --geekz-bg: #0b0f14;
+  --geekz-panel: #121923;
+  --geekz-text: #e7f7ff;
+  --geekz-muted: #8aa1ad;
+  --geekz-accent: #00f0ff;
+  --geekz-accent-strong: #ff2bd6;
+  --geekz-border: #244452;
+}
+
+body {
+  background: var(--geekz-bg);
+  color: var(--geekz-text);
+}
+
+button, input, select, textarea {
+  background: var(--geekz-panel);
+  border: 1px solid var(--geekz-border);
+  color: var(--geekz-text);
+}
+
+button:hover, button:focus {
+  border-color: var(--geekz-accent);
+  color: var(--geekz-accent);
+}
+
+a {
+  color: var(--geekz-accent);
+}

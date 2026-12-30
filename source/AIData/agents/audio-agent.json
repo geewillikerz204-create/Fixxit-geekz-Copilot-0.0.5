@@ -1,0 +1,9 @@
+{
+  "agent": "audio-agent",
+  "enabled": true,
+  "capabilities": [
+    "audio_generation",
+    "text_to_speech",
+    "transcription"
+  ]
+}

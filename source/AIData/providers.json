@@ -1,0 +1,565 @@
+{
+  "schemaVersion": 1,
+  "providers": [
+    {
+      "name": "Ollama",
+      "id": "ollama",
+      "kind": "local",
+      "enabled": true,
+      "priority": 10,
+      "capabilities": [
+        "chat",
+        "reasoning",
+        "coding",
+        "research",
+        "embeddings",
+        "document_analysis",
+        "speech_recognition"
+      ],
+      "models": [
+        "qwen2.5",
+        "qwen2.5-coder",
+        "deepseek-coder",
+        "llama3",
+        "mistral",
+        "gemma",
+        "nomic-embed-text",
+        "bge-large",
+        "bge-small",
+        "mxbai-embed-large",
+        "faster-whisper"
+      ],
+      "api": {
+        "type": "http",
+        "endpoint": "http://127.0.0.1:11434",
+        "health": "/api/tags"
+      },
+      "requirements": [],
+      "fallbackPriority": 10
+    },
+    {
+      "name": "OpenAI",
+      "id": "openai",
+      "kind": "cloud",
+      "enabled": true,
+      "priority": 20,
+      "capabilities": [
+        "chat",
+        "reasoning",
+        "coding",
+        "image_generation",
+        "audio_generation",
+        "voice_synthesis",
+        "document_analysis"
+      ],
+      "models": [
+        "gpt-4.1",
+        "gpt-4.1-mini",
+        "gpt-image-1",
+        "tts-1",
+        "text-embedding-3-large"
+      ],
+      "api": {
+        "type": "api-key",
+        "baseUrl": "https://api.openai.com/v1",
+        "health": "/models"
+      },
+      "requirements": [
+        "openai_api_key"
+      ],
+      "fallbackPriority": 20
+    },
+    {
+      "name": "Google Gemini",
+      "id": "gemini",
+      "kind": "cloud",
+      "enabled": true,
+      "priority": 30,
+      "capabilities": [
+        "chat",
+        "reasoning",
+        "coding",
+        "image_generation",
+        "video_generation",
+        "document_analysis"
+      ],
+      "models": [
+        "gemini-2.5-pro",
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-image",
+        "veo"
+      ],
+      "api": {
+        "type": "api-key",
+        "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+        "health": "/models"
+      },
+      "requirements": [
+        "google_api_key"
+      ],
+      "fallbackPriority": 30
+    },
+    {
+      "name": "Anthropic Claude",
+      "id": "anthropic",
+      "kind": "cloud",
+      "enabled": false,
+      "priority": 40,
+      "capabilities": [
+        "chat",
+        "reasoning",
+        "coding",
+        "document_analysis"
+      ],
+      "models": [
+        "claude-sonnet",
+        "claude-opus",
+        "claude-haiku"
+      ],
+      "api": {
+        "type": "api-key",
+        "baseUrl": "https://api.anthropic.com/v1",
+        "health": "/models"
+      },
+      "requirements": [
+        "anthropic_api_key"
+      ],
+      "fallbackPriority": 40
+    },
+    {
+      "name": "ComfyUI",
+      "id": "comfyui",
+      "kind": "local",
+      "enabled": false,
+      "priority": 10,
+      "capabilities": [
+        "image_generation",
+        "video_generation"
+      ],
+      "models": [
+        "Flux.1 Dev",
+        "Flux.1 Schnell",
+        "SDXL",
+        "Juggernaut XL",
+        "DreamShaper XL"
+      ],
+      "api": {
+        "type": "http",
+        "endpoint": "http://127.0.0.1:8188",
+        "health": "/system_stats"
+      },
+      "requirements": [
+        "comfyui_running"
+      ],
+      "fallbackPriority": 11
+    },
+    {
+      "name": "AUTOMATIC1111",
+      "id": "automatic1111",
+      "kind": "local",
+      "enabled": false,
+      "priority": 12,
+      "capabilities": [
+        "image_generation"
+      ],
+      "models": [
+        "SDXL",
+        "Juggernaut XL",
+        "DreamShaper XL"
+      ],
+      "api": {
+        "type": "http",
+        "endpoint": "http://127.0.0.1:7860",
+        "health": "/sdapi/v1/options"
+      },
+      "requirements": [
+        "automatic1111_running"
+      ],
+      "fallbackPriority": 12
+    },
+    {
+      "name": "InvokeAI",
+      "id": "invokeai",
+      "kind": "local",
+      "enabled": false,
+      "priority": 13,
+      "capabilities": [
+        "image_generation"
+      ],
+      "models": [
+        "Flux.1",
+        "SDXL"
+      ],
+      "api": {
+        "type": "http",
+        "endpoint": "http://127.0.0.1:9090",
+        "health": "/api/v1/app/config"
+      },
+      "requirements": [
+        "invokeai_running"
+      ],
+      "fallbackPriority": 13
+    },
+    {
+      "name": "Stable Audio",
+      "id": "stable_audio",
+      "kind": "cloud",
+      "enabled": false,
+      "priority": 50,
+      "capabilities": [
+        "audio_generation",
+        "music_generation",
+        "sound_effect_generation"
+      ],
+      "models": [
+        "stable-audio"
+      ],
+      "api": {
+        "type": "api-key",
+        "baseUrl": "configured",
+        "health": "provider"
+      },
+      "requirements": [
+        "stable_audio_api_key"
+      ],
+      "fallbackPriority": 50
+    },
+    {
+      "name": "MusicGen",
+      "id": "musicgen",
+      "kind": "local",
+      "enabled": false,
+      "priority": 51,
+      "capabilities": [
+        "audio_generation",
+        "music_generation"
+      ],
+      "models": [
+        "musicgen-small",
+        "musicgen-medium",
+        "musicgen-large"
+      ],
+      "api": {
+        "type": "http",
+        "endpoint": "configured",
+        "health": "provider"
+      },
+      "requirements": [
+        "musicgen_service"
+      ],
+      "fallbackPriority": 51
+    },
+    {
+      "name": "Faster-Whisper",
+      "id": "faster_whisper",
+      "kind": "local",
+      "enabled": false,
+      "priority": 10,
+      "capabilities": [
+        "speech_recognition",
+        "transcription",
+        "dictation"
+      ],
+      "models": [
+        "whisper-tiny",
+        "whisper-base",
+        "whisper-small",
+        "whisper-medium",
+        "whisper-large-v3"
+      ],
+      "api": {
+        "type": "http",
+        "endpoint": "configured",
+        "health": "provider"
+      },
+      "requirements": [
+        "faster_whisper_service"
+      ],
+      "fallbackPriority": 10
+    },
+    {
+      "name": "XTTS-v2",
+      "id": "xtts_v2",
+      "kind": "local",
+      "enabled": false,
+      "priority": 10,
+      "capabilities": [
+        "voice_synthesis",
+        "narration"
+      ],
+      "models": [
+        "xtts-v2"
+      ],
+      "api": {
+        "type": "http",
+        "endpoint": "configured",
+        "health": "provider"
+      },
+      "requirements": [
+        "xtts_service"
+      ],
+      "fallbackPriority": 10
+    },
+    {
+      "name": "Piper",
+      "id": "piper",
+      "kind": "local",
+      "enabled": false,
+      "priority": 11,
+      "capabilities": [
+        "voice_synthesis",
+        "narration",
+        "accessibility"
+      ],
+      "models": [
+        "piper"
+      ],
+      "api": {
+        "type": "executable",
+        "endpoint": "configured",
+        "health": "provider"
+      },
+      "requirements": [
+        "piper_executable"
+      ],
+      "fallbackPriority": 11
+    },
+    {
+      "name": "ElevenLabs",
+      "id": "elevenlabs",
+      "kind": "cloud",
+      "enabled": false,
+      "priority": 40,
+      "capabilities": [
+        "voice_synthesis",
+        "narration"
+      ],
+      "models": [
+        "eleven-multilingual-v2"
+      ],
+      "api": {
+        "type": "api-key",
+        "baseUrl": "https://api.elevenlabs.io/v1",
+        "health": "/voices"
+      },
+      "requirements": [
+        "elevenlabs_api_key"
+      ],
+      "fallbackPriority": 40
+    },
+    {
+      "name": "Google Veo",
+      "id": "google_veo",
+      "kind": "cloud",
+      "enabled": false,
+      "priority": 20,
+      "capabilities": [
+        "video_generation",
+        "cinematic_generation",
+        "animation"
+      ],
+      "models": [
+        "veo"
+      ],
+      "api": {
+        "type": "api-key",
+        "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+        "health": "/models"
+      },
+      "requirements": [
+        "google_api_key"
+      ],
+      "fallbackPriority": 20
+    },
+    {
+      "name": "Runway",
+      "id": "runway",
+      "kind": "cloud",
+      "enabled": false,
+      "priority": 30,
+      "capabilities": [
+        "video_generation",
+        "cinematic_generation"
+      ],
+      "models": [
+        "gen-4"
+      ],
+      "api": {
+        "type": "api-key",
+        "baseUrl": "configured",
+        "health": "provider"
+      },
+      "requirements": [
+        "runway_api_key"
+      ],
+      "fallbackPriority": 30
+    },
+    {
+      "name": "Pika",
+      "id": "pika",
+      "kind": "cloud",
+      "enabled": false,
+      "priority": 40,
+      "capabilities": [
+        "video_generation"
+      ],
+      "models": [
+        "pika"
+      ],
+      "api": {
+        "type": "api-key",
+        "baseUrl": "configured",
+        "health": "provider"
+      },
+      "requirements": [
+        "pika_api_key"
+      ],
+      "fallbackPriority": 40
+    },
+    {
+      "name": "Luma Dream Machine",
+      "id": "luma",
+      "kind": "cloud",
+      "enabled": false,
+      "priority": 50,
+      "capabilities": [
+        "video_generation"
+      ],
+      "models": [
+        "ray"
+      ],
+      "api": {
+        "type": "api-key",
+        "baseUrl": "configured",
+        "health": "provider"
+      },
+      "requirements": [
+        "luma_api_key"
+      ],
+      "fallbackPriority": 50
+    },
+    {
+      "name": "Suno",
+      "id": "suno",
+      "kind": "cloud",
+      "enabled": false,
+      "priority": 40,
+      "capabilities": [
+        "music_generation",
+        "theme_music",
+        "cinematic_music"
+      ],
+      "models": [
+        "suno"
+      ],
+      "api": {
+        "type": "api-key",
+        "baseUrl": "configured",
+        "health": "provider"
+      },
+      "requirements": [
+        "suno_api_key"
+      ],
+      "fallbackPriority": 40
+    },
+    {
+      "name": "CosyVoice",
+      "id": "cosyvoice",
+      "kind": "local",
+      "enabled": false,
+      "priority": 10,
+      "capabilities": [
+        "voice_synthesis",
+        "narration",
+        "npc_voices"
+      ],
+      "models": [
+        "cosyvoice"
+      ],
+      "api": {
+        "type": "http",
+        "endpoint": "configured",
+        "health": "provider"
+      },
+      "requirements": [
+        "cosyvoice_service"
+      ],
+      "fallbackPriority": 10
+    },
+    {
+      "name": "Wan 2.1",
+      "id": "wan2",
+      "kind": "local",
+      "enabled": false,
+      "priority": 10,
+      "capabilities": [
+        "video_generation",
+        "animations",
+        "cinematics"
+      ],
+      "models": [
+        "wan-2.1"
+      ],
+      "api": {
+        "type": "comfyui-workflow",
+        "endpoint": "http://127.0.0.1:8188",
+        "health": "/system_stats"
+      },
+      "requirements": [
+        "comfyui_running",
+        "wan2_workflow"
+      ],
+      "fallbackPriority": 10
+    },
+    {
+      "name": "Hunyuan Video",
+      "id": "hunyuan_video",
+      "kind": "local",
+      "enabled": false,
+      "priority": 11,
+      "capabilities": [
+        "video_generation",
+        "animations",
+        "cinematics"
+      ],
+      "models": [
+        "hunyuan-video"
+      ],
+      "api": {
+        "type": "comfyui-workflow",
+        "endpoint": "http://127.0.0.1:8188",
+        "health": "/system_stats"
+      },
+      "requirements": [
+        "comfyui_running",
+        "hunyuan_workflow"
+      ],
+      "fallbackPriority": 11
+    },
+    {
+      "name": "AudioGen",
+      "id": "audiogen",
+      "kind": "local",
+      "enabled": false,
+      "priority": 10,
+      "capabilities": [
+        "sound_effect_generation",
+        "environmental_sounds",
+        "ui_sounds",
+        "footsteps"
+      ],
+      "models": [
+        "audiogen"
+      ],
+      "api": {
+        "type": "http",
+        "endpoint": "configured",
+        "health": "provider"
+      },
+      "requirements": [
+        "audiogen_service"
+      ],
+      "fallbackPriority": 10
+    }
+  ]
+}

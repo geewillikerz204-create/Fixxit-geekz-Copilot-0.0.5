@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "name": "Fixxit-Geekz Preferred Model Registry",
+  "discovery": {
+    "startup": true,
+    "backends": [
+      "ollama",
+      "comfyui",
+      "local-model-folders",
+      "provider-apis",
+      "environment",
+      "settings",
+      "installer"
+    ],
+    "alwaysPreferLocal": true
+  },
+  "health": {
+    "trackStatus": true,
+    "trackVersion": true,
+    "trackMemory": true,
+    "trackExecutionType": true,
+    "trackCapabilityUsage": true,
+    "trackLastValidation": true
+  },
+  "fallbacks": {
+    "chat": [
+      "qwen2.5:32b",
+      "deepseek-r1",
+      "llama",
+      "gemini",
+      "gpt"
+    ],
+    "coding": [
+      "qwen2.5-coder",
+      "deepseek-coder",
+      "codellama",
+      "starcoder2"
+    ],
+    "image": [
+      "flux",
+      "sd3.5",
+      "juggernaut-xl",
+      "sdxl",
+      "openai",
+      "gemini"
+    ],
+    "video": [
+      "wan-2.1",
+      "hunyuan-video",
+      "google-veo",
+      "runway",
+      "pika"
+    ],
+    "voice": [
+      "xtts-v2",
+      "cosyvoice",
+      "openvoice",
+      "elevenlabs"
+    ],
+    "speech": [
+      "whisper-large-v3",
+      "faster-whisper",
+      "parakeet"
+    ],
+    "music": [
+      "musicgen",
+      "suno",
+      "stable-audio",
+      "audiocraft"
+    ],
+    "embeddings": [
+      "nomic-embed-text",
+      "bge-m3",
+      "mxbai-embed-large",
+      "bge-large",
+      "e5-large"
+    ]
+  },
+  "categories": {
+    "chat": {
+      "preferred": [
+        "qwen2.5:32b",
+        "deepseek-r1"
+      ],
+      "secondary": [
+        "llama",
+        "mistral",
+        "mixtral",
+        "gemma",
+        "phi"
+      ],
+      "cloud": [
+        "gemini",
+        "gpt",
+        "claude"
+      ]
+    },
+    "coding": {
+      "preferred": [
+        "qwen2.5-coder",
+        "deepseek-coder"
+      ],
+      "secondary": [
+        "codellama",
+        "starcoder2"
+      ]
+    },
+    "vision": {
+      "preferred": [
+        "qwen2.5-vl",
+        "florence-2"
+      ],
+      "secondary": [
+        "internvl",
+        "molmo",
+        "gemini-vision",
+        "openai-vision"
+      ]
+    },
+    "image": {
+      "preferred": [
+        "flux-dev",
+        "stable-diffusion-3.5",
+        "juggernaut-xl"
+      ],
+      "secondary": [
+        "flux-schnell",
+        "flux-kontext",
+        "sdxl",
+        "playground-v2.5",
+        "realvisxl",
+        "photon",
+        "dreamshaper-xl",
+        "pixart-sigma",
+        "ideogram",
+        "animagine-xl",
+        "ponyxl",
+        "anything-xl"
+      ]
+    },
+    "video": {
+      "preferred": [
+        "wan-2.1",
+        "hunyuan-video",
+        "google-veo"
+      ],
+      "secondary": [
+        "runway",
+        "pika",
+        "luma",
+        "animatediff",
+        "cogvideox",
+        "stable-video-diffusion",
+        "videocrafter"
+      ]
+    },
+    "voice": {
+      "preferred": [
+        "xtts-v2",
+        "cosyvoice"
+      ],
+      "secondary": [
+        "openvoice",
+        "piper",
+        "styletts2",
+        "fish-speech",
+        "f5-tts",
+        "bert-vits2",
+        "elevenlabs"
+      ]
+    },
+    "speech": {
+      "preferred": [
+        "whisper-large-v3"
+      ],
+      "secondary": [
+        "faster-whisper",
+        "distil-whisper",
+        "parakeet",
+        "nvidia-canary"
+      ]
+    },
+    "music": {
+      "preferred": [
+        "musicgen",
+        "suno",
+        "stable-audio"
+      ],
+      "secondary": [
+        "audiocraft",
+        "musiclm",
+        "jukebox",
+        "riffusion"
+      ]
+    },
+    "sound_effects": {
+      "preferred": [
+        "audiogen",
+        "audiocraft"
+      ],
+      "secondary": [
+        "stable-audio",
+        "audioldm",
+        "elevenlabs-sfx"
+      ]
+    },
+    "embeddings": {
+      "preferred": [
+        "nomic-embed-text",
+        "bge-m3"
+      ],
+      "secondary": [
+        "mxbai-embed-large",
+        "bge-large",
+        "e5-large"
+      ]
+    }
+  }
+}

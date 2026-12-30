@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fixxit-geekz.local/schemas/update-package.schema.json",
+  "title": "Fixxit-Geekz update package manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "productId", "version", "releaseDate", "files", "releaseNotes"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "productId": { "const": "com.fixxitgeekz.copilot" },
+    "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$" },
+    "baseVersion": { "type": "string" },
+    "releaseDate": { "type": "string", "format": "date" },
+    "releaseNotes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "added", "removed", "bugFixes", "securityFixes"],
+      "properties": {
+        "summary": { "type": "string", "maxLength": 4000 },
+        "added": { "type": "array", "items": { "type": "string", "maxLength": 500 } },
+        "removed": { "type": "array", "items": { "type": "string", "maxLength": 500 } },
+        "bugFixes": { "type": "array", "items": { "type": "string", "maxLength": 500 } },
+        "securityFixes": { "type": "array", "items": { "type": "string", "maxLength": 500 } }
+      }
+    },
+    "migrations": { "type": "array", "items": { "type": "object" } },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "action"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1, "maxLength": 240 },
+          "action": { "enum": ["add", "replace", "delete"] },
+          "size": { "type": "integer", "minimum": 0 },
+          "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+          "component": { "type": "string", "maxLength": 120 }
+        }
+      }
+    }
+  }
+}

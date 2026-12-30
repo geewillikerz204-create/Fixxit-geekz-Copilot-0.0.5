@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fixxit-geekz.local/schemas/agent.schema.json",
+  "title": "Fixxit-Geekz Agent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["agent", "enabled", "capabilities"],
+  "properties": {
+    "agent": { "type": "string", "pattern": "^[-a-z0-9]+$" },
+    "enabled": { "type": "boolean" },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[-a-z0-9_]+$" }
+    }
+  }
+}

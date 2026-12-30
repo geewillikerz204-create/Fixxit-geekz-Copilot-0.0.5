@@ -1,0 +1,10 @@
+{
+  "agent": "coding-agent",
+  "enabled": true,
+  "capabilities": [
+    "code_generation",
+    "code_review",
+    "project_review",
+    "debugging"
+  ]
+}

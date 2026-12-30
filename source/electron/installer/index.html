@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fixxit-Geekz Installer</title>
+    <link rel="stylesheet" href="./installer.css" />
+    <script src="./installer.js" defer></script>
+  </head>
+  <body>
+    <main class="window">
+      <header class="header">
+        <div class="brand">
+          <div class="logo"><span>F</span><i>G</i></div>
+          <div class="brand-name"><strong>Fixxit-Geekz</strong><span>INSTALLATION MANAGER</span></div>
+        </div>
+        <div class="build-card"><span>APPLICATION VERSION</span><strong id="version">0.0.5</strong><small id="build">Windows x64 · Electron</small></div>
+      </header>
+
+      <section class="path-panel">
+        <div class="path-copy"><span class="step-index">01</span><div><h2>Installation location</h2><p>Choose the application folder. User settings and chat data remain separate.</p></div></div>
+        <div class="path-controls"><input id="install-path" type="text" spellcheck="false" aria-label="Installation folder" /><button id="browse" class="outline-button" type="button">Browse <span>↗</span></button></div>
+        <div id="installed-info" class="installed-info" hidden></div>
+      </section>
+
+      <section class="action-panel">
+        <div class="section-title"><span class="step-index">02</span><div><h2>Choose an operation</h2><p>Install fresh, update safely, manage features, or remove the app.</p></div></div>
+        <div class="action-grid">
+          <button class="action-card install" data-action="install" type="button"><span class="action-icon">↓</span><strong>Install</strong><small>Fresh install or replace existing version</small><span class="card-arrow">↗</span></button>
+          <button class="action-card update" data-action="update" type="button"><span class="action-icon">⟳</span><strong>Update</strong><small>Review package, backup, then upgrade</small><span class="card-arrow">↗</span></button>
+          <button class="action-card modify" data-action="modify" type="button"><span class="action-icon">◈</span><strong>Modify</strong><small>Repair, verify, move, or manage components</small><span class="card-arrow">↗</span></button>
+          <button class="action-card uninstall" data-action="uninstall" type="button"><span class="action-icon">×</span><strong>Uninstall</strong><small>Remove app with explicit data options</small><span class="card-arrow">↗</span></button>
+        </div>
+        <div class="utility-row">
+          <button id="verify" class="utility-button" type="button">✓ Verify installed files</button>
+          <button id="backup" class="utility-button" type="button">◷ Create rollback point</button>
+          <button id="rollback" class="utility-button" type="button">↶ Roll back</button>
+          <button id="history" class="utility-button" type="button">▤ Update history</button>
+        </div>
+      </section>
+
+      <section class="status-panel">
+        <div class="status-heading"><div><span class="step-index">03</span><h2>Operation log</h2></div><div class="status-state"><span id="status-dot"></span><strong id="status">Ready</strong></div></div>
+        <div class="progress-track"><div id="progress-bar"></div></div>
+        <div id="log" class="log" role="log" aria-live="polite"></div>
+      </section>
+      <footer class="footer"><span><i></i> DATA-SAFE INSTALLER</span><span>Fixxit-Geekz · <span id="footer-version">0.0.5</span></span></footer>
+    </main>
+
+    <dialog id="review-dialog" class="dialog">
+      <form method="dialog"><div class="dialog-heading"><span class="eyebrow">PACKAGE REVIEW</span><h2 id="review-title">Update summary</h2><p id="review-summary"></p></div><div id="review-details" class="review-details"></div><div class="dialog-actions"><button class="outline-button" value="cancel">Cancel</button><button id="approve-update" class="primary-button" value="approve">Approve update</button></div></form>
+    </dialog>
+
+    <dialog id="modify-dialog" class="dialog">
+      <form id="modify-form"><div class="dialog-heading"><span class="eyebrow">FEATURE MANAGEMENT</span><h2>Modify installation</h2><p>Choose enabled application components and maintenance actions.</p></div><div class="check-list" id="component-list"></div><label class="check-row"><input id="repair-check" type="checkbox" /><span><b>Repair installation</b><small>Restore missing or changed files from this release payload.</small></span></label><label class="field-label" for="new-path">New installation location (optional)</label><div class="path-controls"><input id="new-path" type="text" placeholder="Leave blank to keep current location" /><button id="browse-new" class="outline-button" type="button">Browse</button></div><div class="dialog-actions"><button id="cancel-modify" class="outline-button" type="button">Cancel</button><button class="primary-button" type="submit">Apply changes</button></div></form>
+    </dialog>
+
+    <dialog id="uninstall-dialog" class="dialog">
+      <form id="uninstall-form"><div class="dialog-heading"><span class="eyebrow danger-text">REMOVE APPLICATION</span><h2>Uninstall Fixxit-Geekz?</h2><p id="uninstall-info">Application files will be removed. User settings and personal data are preserved unless individually selected below.</p></div><div class="check-list">
+        <label class="check-row"><input id="remove-settings" type="checkbox" /><span><b>Remove user settings</b><small>Deletes settings and saved provider preferences.</small></span></label>
+        <label class="check-row"><input id="remove-cache" type="checkbox" /><span><b>Remove cached files</b><small>Deletes local cache data.</small></span></label>
+        <label class="check-row"><input id="remove-logs" type="checkbox" /><span><b>Remove logs</b><small>Otherwise installation logs are preserved with user data.</small></span></label>
+        <label class="check-row"><input id="remove-backups" type="checkbox" /><span><b>Remove backups</b><small>Otherwise backups are moved out of the installation folder and retained.</small></span></label>
+        <label class="check-row"><input id="remove-databases" type="checkbox" /><span><b>Remove databases</b><small>Deletes local AIData and database files only.</small></span></label>
+      </div><label class="confirm-row"><input id="confirm-uninstall" type="checkbox" /><span>I understand this will remove the application files.</span></label><div class="dialog-actions"><button id="cancel-uninstall" class="outline-button" type="button">Cancel</button><button id="confirm-remove" class="danger-button" type="submit" disabled>Remove application</button></div></form>
+    </dialog>
+
+    <dialog id="generic-dialog" class="dialog">
+      <form method="dialog"><div class="dialog-heading"><span class="eyebrow" id="generic-kicker">FIXXIT-GEEKZ</span><h2 id="generic-title"></h2><p id="generic-description"></p></div><div id="generic-content" class="generic-content"></div><div class="dialog-actions"><button class="primary-button" value="close">Close</button></div></form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

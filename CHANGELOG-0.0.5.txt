@@ -1,0 +1,49 @@
+FIXXIT-GEEKZ COPILOT 0.0.5 CHANGE LOG
+=====================================
+
+RELEASE CHANGES
+---------------
+
+- Added Default and Neon Geekz appearance modes with requested color skins,
+  reduced-motion-aware Neon Rainbow, and shared app/widget styling.
+- Added the Choppa AI widget launcher, skin menu, and Broski AI mascot toggle.
+- Added installer work-manifest creation with installed paths, file sizes,
+  and SHA-256 hashes.
+- Made release AIData preparation additive: existing configuration values are
+  preserved, new entries are merged, credential-like values are rejected, and
+  populated runtime data files are not packaged.
+- Included all nine reviewed project schemas in the app and installer source.
+- Added collaborator handoffs for Designer, Choppa AI shared communications,
+  Flasher, and Fixxit-Geekz Database Management.
+- Added a 0.0.5 app and collaborator roadmap blueprint.
+
+VALIDATION
+----------
+
+- Clean Node.js 22 dependency install succeeded.
+- Project checks passed for 23 JavaScript files and 46 JSON files.
+- All seven focused tests passed.
+- npm audit reported zero vulnerabilities.
+- AIData preparation was run twice; the second run made no JSON changes.
+
+FUTURE PLANS
+------------
+
+- Keep Designer as a standalone Windows app; add a Copilot launcher only after
+  its source, installer, and workflows are verified.
+- Build Fixxit-Geekz Database Management only after a safe prototype and
+  approved schema are available; use synthetic data for development.
+- Keep Flasher shelved until device support, firmware checks, confirmations,
+  and recovery procedures are independently verified.
+- Design the Goldeneye gold appearance pack later.
+- Consider a shared Choppa AI service for collaborator apps only after its
+  authenticated IPC, permissions, data boundaries, and lifecycle are tested.
+- Gmail/Microsoft online account and sync plans are outside this release.
+
+BOUNDARIES
+----------
+
+Credentials, live personal memories/conversations/profiles, customer or
+business records, and model downloads are excluded from the project package
+and installer. The old 0.4 workspace and its archive remain preserved as
+historical source; see SOURCE-AND-ARCHIVE-MIGRATION-LOG.txt.

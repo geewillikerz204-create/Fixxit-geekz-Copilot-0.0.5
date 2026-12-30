@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fixxit-geekz.local/schemas/update-feed.schema.json",
+  "title": "Fixxit-Geekz update feed",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "productId", "latestVersion", "releaseDate", "packageUrl", "packageSize", "releaseNotes"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "productId": { "const": "com.fixxitgeekz.copilot" },
+    "latestVersion": { "type": "string" },
+    "releaseDate": { "type": "string", "format": "date" },
+    "packageUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "packageSize": { "type": "integer", "minimum": 1, "maximum": 2147483648 },
+    "releaseNotes": { "type": "object" }
+  }
+}

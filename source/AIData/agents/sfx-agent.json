@@ -1,0 +1,14 @@
+{
+  "agent": "sfx-agent",
+  "enabled": true,
+  "capabilities": [
+    "sound_effect_generation",
+    "environmental_sounds",
+    "ui_sounds",
+    "ambient_sounds",
+    "weather",
+    "vehicles",
+    "footsteps",
+    "combat_effects"
+  ]
+}

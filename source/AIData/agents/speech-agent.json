@@ -1,0 +1,12 @@
+{
+  "agent": "speech-agent",
+  "enabled": true,
+  "capabilities": [
+    "speech_recognition",
+    "voice_commands",
+    "dictation",
+    "meeting_notes",
+    "transcription",
+    "audio_notes"
+  ]
+}

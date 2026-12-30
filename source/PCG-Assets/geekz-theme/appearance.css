@@ -1,0 +1,118 @@
+@property --skin-accent {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c3a5ff;
+}
+
+@property --skin-font {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f0edf5;
+}
+
+@property --skin-muted {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #918c9e;
+}
+
+@property --skin-border {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #603a72;
+}
+
+@property --skin-contrast {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #18121f;
+}
+
+html[data-appearance-mode] {
+  --purple: var(--skin-accent);
+  --muted: var(--skin-muted);
+  --border: var(--skin-border);
+  color: var(--skin-font);
+}
+
+html[data-appearance-mode] *,
+html[data-appearance-mode] *::before,
+html[data-appearance-mode] *::after {
+  border-color: var(--skin-border) !important;
+  color: var(--skin-font) !important;
+}
+
+html[data-appearance-mode] :is(button, input, textarea, select):focus-visible {
+  outline-color: var(--skin-accent) !important;
+}
+
+html[data-appearance-mode] :is(input, textarea, select)::placeholder {
+  color: var(--skin-muted) !important;
+}
+
+html[data-appearance-mode] :is(
+  .brand-mark,
+  .brand-mark i,
+  .nav-icon,
+  .new-chat-button > span,
+  .nav-item.active,
+  .settings-tab.active,
+  .sidebar-tab.active,
+  .speaker,
+  .field-label,
+  .welcome-title,
+  .welcome-mascot,
+  .more-menu-items button span,
+  .settings-link:hover
+) {
+  color: var(--skin-accent) !important;
+}
+
+html[data-appearance-mode] :is(
+  .primary-button,
+  .composer button,
+  .new-chat-button,
+  .settings-tab.active,
+  .sidebar-tab.active
+) {
+  border-color: var(--skin-accent) !important;
+}
+
+html[data-appearance-mode] :is(.primary-button, .composer button) {
+  background: var(--skin-accent) !important;
+  color: var(--skin-contrast) !important;
+}
+
+html[data-appearance-mode] :is(.error, .error *, .settings-feedback.error) {
+  color: #ff777d !important;
+}
+
+html[data-color-skin="neon-rainbow"] {
+  animation: neon-rainbow-shift 180s linear infinite;
+}
+
+@keyframes neon-rainbow-shift {
+  0%, 100% { --skin-accent: #b44dff; --skin-font: #f5e8ff; --skin-muted: #c0a1d4; --skin-border: #6e32a6; --skin-contrast: #ffffff; }
+  6% { --skin-accent: #d6a5ff; --skin-font: #fbf3ff; --skin-muted: #d0b8e4; --skin-border: #9161b7; --skin-contrast: #18121f; }
+  12% { --skin-accent: #9b5cff; --skin-font: #efe4ff; --skin-muted: #b8a2da; --skin-border: #6339a8; --skin-contrast: #ffffff; }
+  18% { --skin-accent: #ff39c6; --skin-font: #ffe7f8; --skin-muted: #d2a4c6; --skin-border: #a62b84; --skin-contrast: #18121f; }
+  24% { --skin-accent: #fff243; --skin-font: #fffce0; --skin-muted: #d2ca7e; --skin-border: #9c9220; --skin-contrast: #18121f; }
+  30% { --skin-accent: #00ff83; --skin-font: #e4fff2; --skin-muted: #95d4b1; --skin-border: #168a58; --skin-contrast: #18121f; }
+  36% { --skin-accent: #b5ff00; --skin-font: #f5ffdc; --skin-muted: #bfd67f; --skin-border: #769e16; --skin-contrast: #18121f; }
+  42% { --skin-accent: #00ffd1; --skin-font: #dcfff8; --skin-muted: #8bd4c8; --skin-border: #168a79; --skin-contrast: #18121f; }
+  48% { --skin-accent: #00aaff; --skin-font: #e0f5ff; --skin-muted: #8cc3df; --skin-border: #176c9a; --skin-contrast: #18121f; }
+  54% { --skin-accent: #48dcff; --skin-font: #e6fbff; --skin-muted: #9ed5e4; --skin-border: #287f99; --skin-contrast: #18121f; }
+  60% { --skin-accent: #ff3158; --skin-font: #ffe5ea; --skin-muted: #d39ba7; --skin-border: #a3223d; --skin-contrast: #18121f; }
+  66% { --skin-accent: #ff9a00; --skin-font: #fff2db; --skin-muted: #d2b178; --skin-border: #9b5c09; --skin-contrast: #18121f; }
+  72% { --skin-accent: #d28a3c; --skin-font: #fff0dc; --skin-muted: #c7a781; --skin-border: #805221; --skin-contrast: #18121f; }
+  78% { --skin-accent: #f0c078; --skin-font: #fff7e9; --skin-muted: #d7c09d; --skin-border: #a17c43; --skin-contrast: #18121f; }
+  84% { --skin-accent: #ff2d79; --skin-font: #ffe4ee; --skin-muted: #d6a0b4; --skin-border: #a51e50; --skin-contrast: #18121f; }
+  90% { --skin-accent: #ffffff; --skin-font: #ffffff; --skin-muted: #d0d5df; --skin-border: #8a91a1; --skin-contrast: #18121f; }
+  96% { --skin-accent: #ff3158; --skin-font: #ffe5ea; --skin-muted: #d39ba7; --skin-border: #a3223d; --skin-contrast: #18121f; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-color-skin="neon-rainbow"] {
+    animation: none;
+  }
+}

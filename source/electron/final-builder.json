@@ -1,0 +1,33 @@
+{
+  "appId": "com.fixxitgeekz.copilot",
+  "productName": "Fixxit-Geekz Copilot",
+  "directories": {
+    "output": "release/0.0.5/app"
+  },
+  "files": [
+    "electron/**/*",
+    "Geekbro.ico",
+    "README.md",
+    "README.txt",
+    "animations/**/*",
+    "!AIData/**/*",
+    {
+      "from": "release/0.0.5/ai-data",
+      "to": "AIData",
+      "filter": ["**/*"]
+    },
+    "package.json",
+    "schemas/**/*",
+    "PCG-Assets/geekz-theme/pegcity-geekz.png",
+    "PCG-Assets/geekz-theme/theme.json",
+    "PCG-Assets/geekz-theme/appearance.css",
+    "PCG-Assets/geekz-theme/styles.css",
+    "PCG-Assets/geekz-theme/Themes.xaml",
+    "PCG-Assets/geekz-theme/skins/**/*"
+  ],
+  "win": {
+    "target": "dir",
+    "icon": "Geekbro.ico"
+  },
+  "artifactName": "Fixxit-Geekz Copilot ${version}.${ext}"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "Geekz Theme",
+  "version": "1.0.0",
+  "description": "Neon and Pegcity Purple themes for GEEKZIT Tools.",
+  "window_title": "Peg City Geekz MTK Client",
+  "themes": [
+    "neon",
+    "pegcity-purple"
+  ],
+  "stylesheet": "styles.css"
+}

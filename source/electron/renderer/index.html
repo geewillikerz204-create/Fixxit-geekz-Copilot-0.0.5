@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#100e15" />
+    <title>Fixxit-Geekz Copilot</title>
+    <link rel="stylesheet" href="../../PCG-Assets/geekz-theme/appearance.css" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span>F</span><i>G</i></div>
+          <div class="brand-copy">
+            <strong>Fixxit-Geekz</strong>
+            <span>Copilot <small>0.0.5</small></span>
+          </div>
+        </div>
+
+        <div class="sidebar-tabs" role="tablist" aria-label="Workspace modes">
+          <button id="chat-tab" class="sidebar-tab active" type="button" role="tab" aria-selected="true">Chat</button>
+          <button id="cowork-tab" class="sidebar-tab" type="button" role="tab" aria-selected="false">Cowork</button>
+          <button id="apps-button" class="sidebar-tab" type="button" aria-expanded="false" aria-haspopup="true">Apps</button>
+        </div>
+        <div id="apps-menu" class="apps-menu" role="dialog" aria-label="Fixxit-Geekz apps" hidden>
+          <div class="apps-menu-heading"><strong>Fixxit-Geekz apps</strong><span>MY WORKSPACE</span></div>
+          <div class="apps-grid">
+            <button type="button" data-app-view="chat"><span>FG</span><strong>Copilot</strong></button>
+            <button type="button" data-app-view="library"><span>▤</span><strong>Library</strong></button>
+            <button type="button" data-app-view="notebooks"><span>▧</span><strong>Notebooks</strong></button>
+            <button type="button" data-app-view="shopping"><span>▦</span><strong>Shopping</strong></button>
+            <button type="button" data-app-view="terminal"><span>&gt;_</span><strong>Terminal</strong></button>
+            <button type="button" data-app-email="mailto:"><span>@</span><strong>Email</strong></button>
+            <button type="button" data-app-update="true"><span>↻</span><strong>Updates</strong></button>
+            <button type="button" data-app-view="chat" data-widget-action="true"><span>◉</span><strong>Choppa AI</strong></button>
+          </div>
+        </div>
+
+        <button id="new-chat" class="new-chat-button" type="button">
+          <span aria-hidden="true">＋</span> New chat
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <div class="section-label">YOUR SPACE</div>
+        <nav class="navigation" aria-label="App navigation">
+          <button id="chat-navigation" class="nav-item active" type="button" aria-current="page">
+            <span class="nav-icon">◈</span> Chat
+          </button>
+          <button id="search-navigation" class="nav-item" type="button">
+            <span class="nav-icon">⌕</span> Search
+          </button>
+          <button id="library-navigation" class="nav-item" type="button">
+            <span class="nav-icon">▤</span> Library
+          </button>
+          <button class="nav-item" type="button" data-prompt="Act as my coding and project review agent. ">
+            <span class="nav-icon">✳</span> Agents
+          </button>
+          <button id="notebooks-navigation" class="nav-item" type="button">
+            <span class="nav-icon">▧</span> Notebooks
+          </button>
+          <button id="shopping-navigation" class="nav-item" type="button">
+            <span class="nav-icon">▦</span> Shopping
+          </button>
+          <div class="more-menu-container">
+            <button id="more-functions" class="nav-item" type="button" aria-expanded="false" aria-haspopup="true">
+              <span class="nav-icon">•••</span> More
+              <small id="more-arrow">›</small>
+            </button>
+            <div id="more-menu" class="more-menu" role="dialog" aria-label="More app tools" hidden>
+              <div class="more-tabs" role="tablist" aria-label="More tools">
+                <button id="more-discover-tab" class="more-tab active" type="button" role="tab" aria-selected="true">Discover</button>
+                <button id="more-learn-tab" class="more-tab" type="button" role="tab" aria-selected="false">Learn</button>
+              </div>
+              <div id="more-discover-panel" class="more-menu-items" role="tabpanel">
+                <button type="button" data-prompt="Create image of "><span>◉</span> Image Studio</button>
+                <button type="button" data-prompt="Generate audio or voiceover for "><span>♫</span> Audio</button>
+                <button type="button" data-prompt="Read this aloud and act as a voice assistant: "><span>◖</span> Voice Assistant</button>
+                <button type="button" data-prompt="Research and verify: "><span>⌕</span> Research</button>
+                <button type="button" data-prompt="Analyze and troubleshoot this repair issue: "><span>⌁</span> Repair</button>
+                <button type="button" data-prompt="Analyze marketplace and product options: "><span>▧</span> Marketplace</button>
+                <button type="button" data-prompt="Analyze this project or codebase: "><span>{ }</span> Code Review</button>
+                <button type="button" data-prompt="Help me with Unreal Engine: "><span>UE</span> Unreal Engine</button>
+                <button type="button" data-prompt="Explain and manage the installer workflow: "><span>⚙</span> Installer / Updates</button>
+                <button type="button" data-prompt="Analyze this document or file: "><span>▤</span> Documents</button>
+                <button id="more-terminal" type="button"><span>&gt;_</span> PowerShell Terminal</button>
+              </div>
+              <div id="more-learn-panel" class="more-menu-items" role="tabpanel" hidden>
+                <button type="button" data-prompt="Show me how to use the Fixxit-Geekz workspace."><span>⌂</span> Getting started</button>
+                <button type="button" data-prompt="Explain the local AI providers and how to configure them."><span>◈</span> AI providers</button>
+                <button type="button" data-prompt="Help me organize notes in Notebooks and files in Library."><span>▤</span> Library &amp; notebooks</button>
+                <button type="button" data-prompt="Explain how to use the PowerShell terminal safely."><span>›</span> Terminal help</button>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <div class="history-section">
+          <div class="history-heading">
+            <button id="chat-history-toggle" type="button" aria-expanded="true">
+              <span>Chats</span><span id="chat-history-chevron" aria-hidden="true">⌃</span>
+            </button>
+            <button id="chat-history-search" type="button" title="Search chats" aria-label="Search chats">⌕</button>
+          </div>
+          <label id="chat-search-panel" class="chat-search-panel" hidden>
+            <span aria-hidden="true">⌕</span>
+            <input id="chat-search" type="search" placeholder="Filter chats" autocomplete="off" />
+          </label>
+          <div id="conversation-list" class="conversation-list" aria-live="polite"></div>
+        </div>
+
+        <div class="sidebar-bottom">
+          <div class="provider-status">
+            <span id="provider-indicator" class="status-dot"></span>
+            <div>
+              <span id="provider-status-title">Local AI</span>
+              <small id="provider-status-detail">Ollama · setup needed</small>
+            </div>
+          </div>
+          <button id="open-settings" class="settings-link" type="button">
+            <span class="nav-icon">⚙</span> Settings
+            <kbd>Ctrl ,</kbd>
+          </button>
+          <div class="profile">
+            <div class="avatar">FG</div>
+            <div class="profile-copy"><strong>Choppa AI</strong><small>Desktop copilot</small></div>
+            <span class="profile-version">0.0.5</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="breadcrumbs"><span>Workspace</span><b>/</b><strong id="chat-title">New chat</strong></div>
+          <div class="topbar-actions">
+            <span id="model-pill" class="model-pill"><span>●</span> Ollama · qwen2.5:3b</span>
+            <button id="check-updates" class="icon-button" type="button" title="Check for updates" aria-label="Check for updates">↻</button>
+            <button id="top-settings" class="icon-button" type="button" title="Settings" aria-label="Settings">⚙</button>
+          </div>
+        </header>
+
+        <section id="chat-scroll" class="chat-scroll" aria-label="Conversation">
+          <div id="welcome" class="welcome">
+            <div class="welcome-orbit" aria-label="Animated Choppa mascot">
+              <img
+                class="welcome-mascot"
+                src="../../animations/broski/base/base 2.transparent.gif"
+                alt="Animated Choppa mascot"
+              />
+            </div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR DESKTOP COPILOT <span class="eyebrow-line"></span></div>
+            <h1>What can I help<br /><em>you build</em> today?</h1>
+            <p>Ask a question, explore an idea, or get help with the work in front of you.</p>
+            <div class="suggestion-grid">
+              <button class="suggestion" type="button" data-prompt="Help me plan my next project">
+                <span class="suggestion-icon purple">⌘</span>
+                <span><strong>Plan a project</strong><small>Turn an idea into clear steps</small></span>
+                <span class="suggestion-arrow">↗</span>
+              </button>
+              <button class="suggestion" type="button" data-prompt="Explain a technical concept in simple terms">
+                <span class="suggestion-icon blue">✳</span>
+                <span><strong>Explain something</strong><small>Make a tricky topic click</small></span>
+                <span class="suggestion-arrow">↗</span>
+              </button>
+              <button class="suggestion" type="button" data-prompt="Help me troubleshoot a problem">
+                <span class="suggestion-icon amber">⌕</span>
+                <span><strong>Troubleshoot</strong><small>Work through a problem together</small></span>
+                <span class="suggestion-arrow">↗</span>
+              </button>
+              <button class="suggestion" type="button" data-prompt="Help me brainstorm some creative ideas">
+                <span class="suggestion-icon pink">✧</span>
+                <span><strong>Brainstorm ideas</strong><small>Explore something new</small></span>
+                <span class="suggestion-arrow">↗</span>
+              </button>
+            </div>
+          </div>
+          <div id="messages" class="messages" aria-live="polite"></div>
+        </section>
+
+        <section id="search-view" class="workspace-view" hidden aria-label="Search">
+          <div class="workspace-page search-page">
+            <h1>Find what you're looking for</h1>
+            <form id="global-search-form" class="global-search-form">
+              <span aria-hidden="true">⌕</span>
+              <input id="global-search-input" type="search" placeholder="Search chats, files, notebooks..." autocomplete="off" />
+              <button class="primary-button" type="submit">Search</button>
+            </form>
+            <div class="workspace-toolbar">
+              <div class="filter-tabs" role="tablist" aria-label="Search categories">
+                <button class="search-filter active" type="button" data-search-filter="all" aria-selected="true">All</button>
+                <button class="search-filter" type="button" data-search-filter="chats" aria-selected="false">Copilot Chats</button>
+                <button class="search-filter" type="button" data-search-filter="files" aria-selected="false">Files</button>
+                <button class="search-filter" type="button" data-search-filter="notebooks" aria-selected="false">Notebooks</button>
+              </div>
+              <span id="search-result-count" class="muted-label"></span>
+            </div>
+            <div id="search-results" class="search-results" aria-live="polite">
+              <p class="workspace-empty">Search chats, files in your selected Library folder, and notebooks.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="library-view" class="workspace-view" hidden aria-label="Library">
+          <div class="workspace-page">
+            <header class="workspace-heading">
+              <div><h1>Library</h1><p>Browse files and media from a folder you choose.</p></div>
+              <div class="workspace-actions">
+                <button id="library-refresh" class="secondary-button" type="button">Refresh</button>
+                <button id="library-choose-folder" class="primary-button" type="button">＋ Add a folder</button>
+              </div>
+            </header>
+            <div id="library-type-cards" class="library-type-cards"></div>
+            <div class="workspace-toolbar">
+              <div class="filter-tabs" role="tablist" aria-label="Library filters">
+                <button class="library-filter active" type="button" data-library-filter="all" aria-selected="true">All files</button>
+                <button class="library-filter" type="button" data-library-filter="recent" aria-selected="false">Recent</button>
+                <button class="library-filter" type="button" data-library-filter="images" aria-selected="false">Images</button>
+                <button class="library-filter" type="button" data-library-filter="documents" aria-selected="false">Documents</button>
+                <button class="library-filter" type="button" data-library-filter="videos" aria-selected="false">Videos</button>
+                <button class="library-filter" type="button" data-library-filter="audio" aria-selected="false">Audio</button>
+                <button class="library-filter" type="button" data-library-filter="other" aria-selected="false">Other</button>
+              </div>
+              <span id="library-folder-name" class="muted-label">No folder selected</span>
+            </div>
+            <div id="library-grid" class="library-grid" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section id="shopping-view" class="workspace-view" hidden aria-label="Shopping">
+          <div class="workspace-page shopping-page">
+            <header class="shopping-heading">
+              <div class="eyebrow">SHOPPING IN CANADA</div>
+              <h1>Let's find something together</h1>
+              <p>Explore global marketplaces and Canadian electronics and mobile retailers.</p>
+            </header>
+            <form id="shopping-search-form" class="global-search-form shopping-search-form">
+              <span aria-hidden="true">⌕</span>
+              <input id="shopping-query" type="search" maxlength="200" placeholder="Search a product across stores..." autocomplete="off" />
+              <button class="primary-button" type="submit">Find stores</button>
+            </form>
+            <section id="shopping-results-section" hidden>
+              <header class="workspace-section-heading"><div><h2 id="shopping-results-title">Search stores</h2><p>Select a retailer to view its search results.</p></div></header>
+              <div id="shopping-results" class="shopping-store-grid"></div>
+            </section>
+            <section class="shopping-trends">
+              <header class="workspace-section-heading"><div><h2>The trends everyone's talking about</h2><p>Choose an idea to search at supported stores.</p></div></header>
+              <div class="shopping-category-grid">
+                <button class="shopping-category everyday" type="button" data-shopping-query="wireless earbuds"><strong>Everyday tech</strong><span>Audio, accessories, and smart home ↗</span></button>
+                <button class="shopping-category devices" type="button" data-shopping-query="laptop computer"><strong>Tech worth a look</strong><span>Laptops, PCs, and components ↗</span></button>
+                <button class="shopping-category mobile" type="button" data-shopping-query="cell phone"><strong>Phones &amp; plans</strong><span>Compare Canadian mobile stores ↗</span></button>
+                <button class="shopping-category tools" type="button" data-shopping-query="electronics tools"><strong>Gear for your next fix</strong><span>Parts and tools for the job ↗</span></button>
+              </div>
+            </section>
+            <section id="shopping-stores" class="shopping-store-groups" aria-label="Shopping stores"></section>
+          </div>
+        </section>
+
+        <section id="notebooks-view" class="workspace-view" hidden aria-label="Notebooks">
+          <div class="workspace-page">
+            <header class="workspace-heading">
+              <div><h1>Notebooks</h1><p>Keep project notes and ideas together on this device.</p></div>
+              <div class="workspace-actions">
+                <input id="notebook-search" class="field-control notebook-search" type="search" placeholder="Find a notebook" autocomplete="off" />
+                <button id="notebook-new" class="primary-button" type="button">＋ New notebook</button>
+              </div>
+            </header>
+            <div id="notebook-editor" class="notebook-editor" hidden>
+              <div class="workspace-actions notebook-editor-actions">
+                <button id="notebook-back" class="secondary-button" type="button">← All notebooks</button>
+                <span class="action-spacer"></span>
+                <button id="notebook-delete" class="secondary-button danger-button" type="button">Delete</button>
+                <button id="notebook-save" class="primary-button" type="button">Save notebook</button>
+              </div>
+              <input id="notebook-title" class="notebook-title-input" maxlength="120" placeholder="Notebook title" />
+              <textarea id="notebook-content" class="notebook-content-input" maxlength="1000000" placeholder="Start writing..."></textarea>
+            </div>
+            <div id="notebook-grid" class="notebook-grid" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section id="terminal-view" class="workspace-view" hidden aria-label="PowerShell Terminal">
+          <div class="workspace-page terminal-page">
+            <header class="workspace-heading"><div><h1>PowerShell Terminal</h1><p>Commands run as your current Windows user, without elevation. Each command runs separately.</p></div></header>
+            <form id="terminal-form" class="terminal-form">
+              <label for="terminal-command">Command</label>
+              <textarea id="terminal-command" maxlength="8000" rows="3" placeholder="Get-Location"></textarea>
+              <div class="terminal-actions"><span>30-second timeout · 256 KB output limit · command history is not saved</span><button id="terminal-run" class="primary-button" type="submit">Run command</button></div>
+            </form>
+            <div class="terminal-output-heading"><h2>Output</h2><button id="terminal-clear" class="secondary-button" type="button">Clear</button></div>
+            <pre id="terminal-output" class="terminal-output" aria-live="polite">PowerShell is ready. Enter a command above to run it.</pre>
+          </div>
+        </section>
+
+        <footer class="composer-area">
+          <form id="composer" class="composer">
+            <textarea id="message-input" rows="1" maxlength="50000" placeholder="Message Choppa AI..." aria-label="Message Choppa AI"></textarea>
+            <div class="composer-bottom">
+              <div class="composer-hint"><span class="sparkle">✦</span> AI can make mistakes. Check important information.</div>
+              <div class="composer-controls">
+                <span id="send-shortcut">↵ to send</span>
+                <button id="send-button" class="send-button" type="submit" aria-label="Send message" title="Send message">
+                  <span>↑</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </footer>
+      </main>
+    </div>
+
+    <dialog id="settings-dialog" class="settings-dialog">
+      <form id="settings-form" method="dialog">
+        <div class="dialog-header">
+          <div>
+            <div class="dialog-kicker">PREFERENCES</div>
+            <h2>AI settings</h2>
+            <p>Choose how Choppa AI responds. API keys stay on this device.</p>
+          </div>
+          <button id="close-settings" class="icon-button close-dialog" type="button" aria-label="Close settings">×</button>
+        </div>
+        <div class="settings-content">
+          <div class="settings-tabs" role="tablist" aria-label="Settings sections">
+            <button class="settings-tab active" type="button" data-settings-tab="general" aria-selected="true">General</button>
+            <button class="settings-tab" type="button" data-settings-tab="ai" aria-selected="false">AI</button>
+            <button class="settings-tab" type="button" data-settings-tab="account" aria-selected="false">Account</button>
+            <button class="settings-tab" type="button" data-settings-tab="appearance" aria-selected="false">Appearance</button>
+            <button class="settings-tab" type="button" data-settings-tab="updates" aria-selected="false">Updates</button>
+          </div>
+          <div class="settings-panel" data-settings-panel="general">
+          <label class="field-label" for="system-prompt">Assistant instructions</label>
+          <textarea id="system-prompt" class="field-control prompt-control" maxlength="4000" rows="3"></textarea>
+          <p class="field-help">Set the default teaching and response style for Choppa AI.</p>
+          </div>
+          <div class="settings-panel" data-settings-panel="ai" hidden>
+          <label class="field-label" for="provider-select">AI provider</label>
+          <select id="provider-select" class="field-control">
+            <option value="ollama">Ollama · local and private</option>
+            <option value="openai">OpenAI</option>
+            <option value="gemini">Google Gemini</option>
+            <option value="anthropic">Anthropic Claude</option>
+          </select>
+
+          <label class="field-label" for="model-input">Model</label>
+          <input id="model-input" class="field-control" type="text" maxlength="200" required />
+          <p id="model-help" class="field-help">Install a model with Ollama, then enter its tag here.</p>
+
+          <div id="ollama-fields">
+            <label class="field-label" for="ollama-url">Ollama address</label>
+            <input id="ollama-url" class="field-control" type="url" value="http://127.0.0.1:11434" />
+            <p class="field-help">For safety, only localhost Ollama addresses are accepted.</p>
+          </div>
+
+          <div id="api-key-field" hidden>
+            <label class="field-label" for="api-key">API key</label>
+            <input id="api-key" class="field-control" type="password" autocomplete="new-password" placeholder="Leave blank to keep the saved key" />
+            <div id="api-key-help" class="provider-key-help">
+              <span id="api-key-help-text">Choose a provider to view setup help.</span>
+              <button id="open-provider-help" class="text-button" type="button" hidden>Get API key</button>
+            </div>
+            <div class="key-row">
+              <span id="key-state" class="field-help"></span>
+              <button id="clear-key" class="text-button" type="button">Remove saved key</button>
+            </div>
+            <p class="field-help">Stored using Windows secure credential encryption. Never included in chat history.</p>
+          </div>
+
+          <div class="provider-ecosystem">
+            <div class="updates-settings-heading"><strong>AI Provider Ecosystem</strong><span>LOCAL + CLOUD</span></div>
+            <p class="field-help">Providers are checked by capability and health. Settings never display or store provider secrets in chat history.</p>
+            <div id="provider-health-summary" class="provider-health-summary">Checking provider health…</div>
+            <div id="provider-list" class="provider-list" aria-live="polite"></div>
+          </div>
+          </div>
+
+          <div class="settings-panel" data-settings-panel="account" hidden>
+            <div class="settings-section-card">
+              <strong>Device account</strong>
+              <p>Fixxit-Geekz currently uses local, on-device account settings. Microsoft and Google connection plus cloud sync are not enabled.</p>
+              <span class="field-help">No cloud account or sync data is sent automatically.</span>
+            </div>
+          </div>
+
+          <div class="settings-panel" data-settings-panel="appearance" hidden>
+            <div class="settings-section-card">
+              <strong>Copilot appearance</strong>
+              <p>Choose the current Copilot look or Neon Geekz, inspired by Broski AI and PegCity Geekz cyber-repair management visuals. Color skins update text, accents, and borders throughout Copilot.</p>
+              <label class="field-label" for="appearance-mode">Appearance</label>
+              <select id="appearance-mode" class="field-control"></select>
+              <label class="field-label" for="color-skin">Color skin</label>
+              <select id="color-skin" class="field-control"></select>
+              <p class="field-help">Neon Rainbow slowly fades through the Neon Geekz colors.</p>
+              </select>
+              <label class="field-label" for="mascot-skin">Choppa AI mascot</label>
+              <select id="mascot-skin" class="field-control">
+                <option value="animated">Animated Choppa</option>
+                <option value="broski-smiley">Broski AI Smiley</option>
+                <option value="purple-outline">Purple Outline</option>
+              </select>
+              <div class="appearance-preview">
+                <img id="appearance-skin-preview" src="../../animations/broski/base/base 2.transparent.gif" alt="Animated Choppa preview" />
+                <span>Preview updates when settings are saved.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-panel" data-settings-panel="updates" hidden>
+          <div class="updates-settings">
+            <div class="updates-settings-heading"><strong>Updates</strong><span>RELEASE CHANNEL</span></div>
+            <label class="field-label" for="update-feed-url">Update source</label>
+            <div class="update-source-row">
+              <input id="update-feed-url" class="field-control" type="text" autocomplete="off" placeholder="Choose a local folder or package" />
+              <button id="browse-update-source" class="secondary-button" type="button">Browse</button>
+            </div>
+            <p class="field-help">Use a PC folder containing update-feed.json/feed.json, or select a local .fgupdate/.zip package. HTTPS feeds remain supported.</p>
+            <div class="update-preferences">
+              <label><input id="auto-check" type="checkbox" /> Check automatically</label>
+              <label><input id="startup-check" type="checkbox" /> Check at startup</label>
+              <label class="interval-label" for="update-interval">Every
+                <select id="update-interval" class="field-control compact-select">
+                  <option value="1">1 day</option><option value="3">3 days</option><option value="7">7 days</option><option value="14">14 days</option><option value="30">30 days</option><option value="90">90 days</option>
+                </select>
+              </label>
+            </div>
+            <div class="update-actions">
+              <button id="settings-check-updates" class="secondary-button" type="button">Check for updates</button>
+              <button id="show-update-history" class="secondary-button" type="button">Update history</button>
+            </div>
+          </div>
+          </div>
+
+          <div id="settings-feedback" class="settings-feedback" role="status"></div>
+        </div>
+        <div class="dialog-actions">
+          <button id="test-provider" class="secondary-button" type="button">Test provider</button>
+          <span class="action-spacer"></span>
+          <button id="cancel-settings" class="secondary-button" type="button">Cancel</button>
+          <button id="save-settings" class="primary-button" type="submit">Save settings</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="update-dialog" class="settings-dialog update-dialog">
+      <div class="dialog-header">
+        <div>
+          <div class="dialog-kicker">FIXXIT-GEEKZ RELEASES</div>
+          <h2 id="update-title">Update Available</h2>
+          <p id="update-summary">A new version is available.</p>
+        </div>
+        <button id="close-update" class="icon-button close-dialog" type="button" aria-label="Close update details">×</button>
+      </div>
+      <div id="update-details" class="update-details"></div>
+      <div class="dialog-actions">
+        <button id="check-updates-again" class="secondary-button" type="button">Check For Updates</button>
+        <span class="action-spacer"></span>
+        <button id="later-update" class="secondary-button" type="button">Later</button>
+        <button id="install-update" class="primary-button" type="button" disabled>Install Update</button>
+      </div>
+    </dialog>
+
+    <dialog id="history-dialog" class="settings-dialog update-dialog">
+      <div class="dialog-header">
+        <div><div class="dialog-kicker">RELEASE HISTORY</div><h2>Update history</h2><p>Changes installed on this device.</p></div>
+        <button id="close-history" class="icon-button close-dialog" type="button" aria-label="Close update history">×</button>
+      </div>
+      <div id="history-details" class="update-details" aria-live="polite"></div>
+      <div class="dialog-actions"><span class="action-spacer"></span><button id="close-history-button" class="secondary-button" type="button">Close</button></div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

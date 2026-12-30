@@ -1,0 +1,69 @@
+FIXXIT-GEEKZ DATABASE MANAGEMENT — FINDINGS AND WORK PLAN
+========================================================
+
+FINDINGS
+--------
+
+- A filename-only search for database/prototype/schema terms and common
+  database extensions found no PegCity database prototype in the attached
+  PegCity Geekz folders or the matching development project folders reviewed
+  for this release.
+- The generic installer/update schemas in the Copilot source are not a PegCity
+  application database prototype.
+- The attached PegCity folder includes Branding, Business Documents,
+  Customers, Marketing, and Organization Logs. Those business/customer/log
+  contents were not read or copied into the release.
+- No database schema, database application, or synthetic prototype was
+  available to use as an implementation baseline.
+
+RESULT
+------
+
+No PegCity database app is implemented or included in Copilot 0.0.5.
+Inventing a schema without the requested prototype would risk encoding the
+wrong business rules. The intended future rebrand is **Fixxit-Geekz Database
+Management**, but the collaborator must first provide or identify a safe
+development prototype that contains no live customer or business records.
+
+COLLABORATOR WORK PLAN
+----------------------
+
+1. Identify the intended application boundary and the prototype's exact
+   location. Keep it in a development folder, not Customers, Business
+   Documents, or Organization Logs.
+2. Review only the prototype code, schema, and synthetic/sample fixtures.
+   Record the database engine, version, migrations, data owners, and known
+   limitations.
+3. Ask the owner to confirm entities, fields, retention, access, import/export,
+   backup, and deletion rules before changing or extending a schema.
+4. Propose a migration plan and review it with the owner before applying
+   changes. Preserve any prototype and make a separate working copy.
+5. Implement against synthetic fixtures first. Do not import live records or
+   connect to an operational database as part of this handoff.
+6. Add tests for empty-database startup, schema migration, validation,
+   synthetic import/export, backup/restore, and error reporting.
+7. Keep database screens and data handling in a separate app. After its
+   prototype and security model are reviewed, Copilot may provide a side-menu
+   launcher; do not make Copilot own or silently import operational records.
+
+RELEASE BOUNDARIES
+------------------
+
+- No customer, business, profile, or organization-log records are in the
+  Copilot release.
+- No schema is inferred from business documents or customer records.
+- No account, email, cloud-sync, or model-download plan is included.
+- Copilot does not advertise a working database feature until the app,
+  schema, and synthetic-data tests are reviewed.
+
+COMPLETION CHECKLIST
+--------------------
+
+[ ] The owner supplies a safe prototype and confirms application scope.
+[ ] A schema/data dictionary and migration plan are reviewed before coding.
+[ ] Synthetic-data tests pass without access to live business data.
+[ ] Backup, restore, export, and deletion behavior is documented and tested.
+[ ] The app is rebranded to Fixxit-Geekz Database Management after the owner
+    approves the source and user-facing product scope.
+[ ] A reviewed separate-app build and synthetic-data tests pass before adding
+    an optional Copilot side-menu launcher.

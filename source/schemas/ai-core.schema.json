@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fixxit-geekz.local/schemas/ai-core.schema.json",
+  "title": "Fixxit-Geekz AI Core",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "version", "identity", "bootstrap", "capabilities", "agents", "providers", "modules", "dataFiles", "plugins", "teaching", "functions", "routing", "rules"],
+  "properties": {
+    "name": { "const": "Fixxit-Geekz AI" },
+    "version": { "const": "1.0.0" },
+    "identity": { "type": "object" },
+    "bootstrap": { "type": "object" },
+    "capabilities": {
+      "type": "object",
+      "required": ["chat", "memory", "code_generation", "project_review", "web_research", "image_generation", "audio_generation", "music_generation", "sound_effect_generation", "video_generation", "voice_assistant", "voice_synthesis", "speech_recognition", "document_analysis", "marketplace_analysis", "unreal_engine_assistance", "unreal_level_design", "world_building", "game_design", "repair_assistance"],
+      "properties": {
+        "chat": { "type": "boolean" },
+        "memory": { "type": "boolean" },
+        "code_generation": { "type": "boolean" },
+        "project_review": { "type": "boolean" },
+        "web_research": { "type": "boolean" },
+        "image_generation": { "type": "boolean" },
+        "audio_generation": { "type": "boolean" },
+        "video_generation": { "type": "boolean" },
+        "voice_assistant": { "type": "boolean" },
+        "music_generation": { "type": "boolean" },
+        "sound_effect_generation": { "type": "boolean" },
+        "voice_synthesis": { "type": "boolean" },
+        "speech_recognition": { "type": "boolean" },
+        "document_analysis": { "type": "boolean" },
+        "marketplace_analysis": { "type": "boolean" },
+        "unreal_engine_assistance": { "type": "boolean" },
+        "unreal_level_design": { "type": "boolean" },
+        "world_building": { "type": "boolean" },
+        "game_design": { "type": "boolean" },
+        "repair_assistance": { "type": "boolean" }
+      }
+    },
+    "agents": { "type": "object" },
+    "providers": { "type": "object" },
+    "toolProviders": { "type": "object" },
+    "modules": { "type": "object" },
+    "plugins": { "type": "object" },
+    "teaching": { "type": "object" },
+    "functions": { "type": "object", "additionalProperties": { "type": "object" } },
+    "routing": { "type": "object" },
+    "dataFiles": {
+      "type": "object",
+      "required": ["brain", "memory", "knowledge", "learning", "conversations", "history", "tasks", "projects", "relationships", "runtimeState", "recallIndex", "userProfile"],
+      "additionalProperties": { "type": "string" }
+    },
+    "rules": { "type": "object" }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "agent": "unreal-agent",
+  "enabled": true,
+  "capabilities": [
+    "unreal_engine_assistance",
+    "unreal_level_design",
+    "world_building",
+    "game_design",
+    "map_concepts",
+    "world_concepts",
+    "level_layouts",
+    "quest_design",
+    "npc_design",
+    "blueprint_planning",
+    "cpp_architecture",
+    "gameplay_systems",
+    "economy_design",
+    "inventory_systems",
+    "base_building",
+    "survival_systems",
+    "ai_systems",
+    "dialogue_systems",
+    "save_systems",
+    "multiplayer_concepts",
+    "level_design_documents",
+    "world_design_documents",
+    "technical_specifications"
+  ]
+}

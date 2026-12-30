@@ -1,0 +1,34 @@
+{
+  "appId": "com.fixxitgeekz.installer",
+  "productName": "Fixxit-Geekz Installer",
+  "extraMetadata": {
+    "main": "electron/installer-main.cjs",
+    "name": "fixxit-geekz-installer"
+  },
+  "directories": {
+    "output": "installer-release/0.0.5-portable"
+  },
+  "files": [
+    "electron/installer-main.cjs",
+    "electron/preload-installer.cjs",
+    "electron/services/**/*",
+    "electron/installer/**/*",
+    "package.json",
+    "schemas/**/*"
+  ],
+  "extraResources": [
+    {
+      "from": "release/0.0.5/app/win-unpacked",
+      "to": "payload",
+      "filter": ["**/*"]
+    }
+  ],
+  "win": {
+    "target": "portable",
+    "icon": "Geekbro.ico",
+    "artifactName": "Fixxit-Geekz Copilot Setup 0.0.5.${ext}"
+  },
+  "portable": {
+    "artifactName": "Fixxit-Geekz Copilot Setup 0.0.5.${ext}"
+  }
+}

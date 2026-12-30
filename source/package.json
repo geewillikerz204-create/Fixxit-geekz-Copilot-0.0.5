@@ -1,0 +1,30 @@
+{
+  "name": "fixxit-geekz-copilot",
+  "version": "0.0.5",
+  "description": "Choppa AI-powered Fixxit-Geekz Copilot desktop assistant",
+  "author": "Fixxit-Geekz",
+  "private": true,
+  "main": "electron/main.cjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "electron .",
+    "check": "node scripts/check-project.cjs",
+    "test": "node --test test/*.test.cjs",
+    "dist:app": "electron-builder --config electron/final-builder.json --win dir",
+    "dist:installer": "electron-builder --config electron/installer-builder.json --win portable",
+    "dist": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-release.ps1"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  },
+  "overrides": {
+    "tar": "^8.1.9",
+    "app-builder-lib": {
+      "minimatch": "^11.0.8",
+      "semver": "^7.8.6"
+    }
+  }
+}

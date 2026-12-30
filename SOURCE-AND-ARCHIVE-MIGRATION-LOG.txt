@@ -1,0 +1,61 @@
+FIXXIT-GEEKZ COPILOT 0.0.5
+SOURCE AND ARCHIVE MIGRATION LOG
+================================
+
+MIGRATION RESULT
+----------------
+
+The 0.5 source carries the active Electron app, installer, tests, scripts,
+schemas, appearance assets, mascot animations, and collaborator plans. The
+new release is built from this source, not from old compiled installers.
+The portable installer is built into a fresh 0.0.5-portable output directory
+because a previous generated app.asar in the 0.0.5 build output remained
+locked during verification.
+
+0.4 ZIP REVIEW
+-------------
+
+Fixxit-geekz 0.0.4.zip contains 103 entries (about 706 MB uncompressed):
+
+- A compiled WPF app, its runtime dependencies, and the 0.4 setup executable.
+- 33 AIData JSON files.
+- Broski animation media, appearance assets, and an older WEBP blueprint.
+- Previous README files.
+
+The 50 archived animation files and four archived appearance assets were
+compared by SHA-256 with the current source. All 54 assets match. The only
+unmatched animation entries are two empty .gitkeep markers. The old compiled
+WPF application and setup executable are superseded by the 0.5 Electron
+application and are not copied into the new release.
+
+The archived AIData JSON hashes match the current source except for ai-core.
+Runtime/profile/memory data is not copied. The 0.5 release uses reviewed
+AI-Core/provider configuration and empty runtime-data placeholders.
+
+SCHEMAS AND OLDER STAGING
+-------------------------
+
+The current source contains nine schemas and the app and installer packaging
+rules include schemas/**/* . The nine schemas in ZipStage-0.0.2 were verified
+as identical to the current source; no additional schema was found.
+
+OTHER REVIEWED CONTENT
+----------------------
+
+- Fixxit-Geekz-Updates-and-Plans.txt contains collaborator email addresses
+  and is not copied into the shareable 0.5 package. Sanitized handoff plans
+  are included instead.
+- The reviewed Fixxit-Geekz development tree contains extensive generated build output,
+  caches, dependencies, and staging. It is not copied wholesale or deleted;
+  verified relevant source and handoff material are handled separately.
+- No verified PegCity database prototype was available. No database schema
+  or live business/customer data is invented or included.
+- Credentials, personal AIData, customer/business records, and model
+  downloads are excluded from the project release.
+
+PRESERVATION
+------------
+
+The original Fixxit-Geekz 0.0.4 workspace, its child folders, and its archive
+are preserved as a rollback/reference copy. The 0.5 build process does not
+delete that workspace.

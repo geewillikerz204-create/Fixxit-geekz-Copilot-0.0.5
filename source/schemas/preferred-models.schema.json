@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fixxit-geekz.local/schemas/preferred-models.schema.json",
+  "title": "Fixxit-Geekz Preferred Model Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "name", "discovery", "health", "fallbacks", "categories"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "name": { "const": "Fixxit-Geekz Preferred Model Registry" },
+    "discovery": { "type": "object" },
+    "health": { "type": "object" },
+    "fallbacks": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string" } } },
+    "categories": { "type": "object", "additionalProperties": { "type": "object" } }
+  }
+}

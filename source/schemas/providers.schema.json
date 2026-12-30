@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fixxit-geekz.local/schemas/providers.schema.json",
+  "title": "Fixxit-Geekz Provider Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "providers"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "providers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "id", "kind", "enabled", "priority", "capabilities", "models", "api", "requirements", "fallbackPriority"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "id": { "type": "string", "pattern": "^[-a-z0-9_]+$" },
+          "kind": { "enum": ["local", "cloud"] },
+          "enabled": { "type": "boolean" },
+          "priority": { "type": "integer", "minimum": 1 },
+          "fallbackPriority": { "type": "integer", "minimum": 1 },
+          "capabilities": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+          "models": { "type": "array", "items": { "type": "string" } },
+          "api": { "type": "object" },
+          "requirements": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

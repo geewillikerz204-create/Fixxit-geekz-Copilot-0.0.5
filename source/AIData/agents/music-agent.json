@@ -1,0 +1,12 @@
+{
+  "agent": "music-agent",
+  "enabled": true,
+  "capabilities": [
+    "music_generation",
+    "theme_music",
+    "ambient_music",
+    "combat_music",
+    "horror_music",
+    "cinematic_music"
+  ]
+}

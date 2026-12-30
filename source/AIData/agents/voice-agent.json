@@ -1,0 +1,12 @@
+{
+  "agent": "voice-agent",
+  "enabled": true,
+  "capabilities": [
+    "voice_synthesis",
+    "voice_assistant",
+    "narration",
+    "audiobooks",
+    "npc_voices",
+    "accessibility"
+  ]
+}

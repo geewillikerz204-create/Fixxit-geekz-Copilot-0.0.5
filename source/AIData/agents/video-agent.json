@@ -1,0 +1,13 @@
+{
+  "agent": "video-agent",
+  "enabled": true,
+  "capabilities": [
+    "video_generation",
+    "trailers",
+    "tutorial_videos",
+    "marketing_videos",
+    "cinematics",
+    "game_cutscenes",
+    "animations"
+  ]
+}

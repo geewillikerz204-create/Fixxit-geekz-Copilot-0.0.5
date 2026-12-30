@@ -1,0 +1,9 @@
+{
+  "agent": "image-agent",
+  "enabled": true,
+  "capabilities": [
+    "image_generation",
+    "image_editing",
+    "prompt_creation"
+  ]
+}

@@ -1,0 +1,25 @@
+node_modules/
+release/
+installer-release/
+
+# Keep local runtime records out of source control.
+AIData/analytics.json
+AIData/bookmarks.json
+AIData/brain.json
+AIData/conversations.json
+AIData/history.json
+AIData/knowledge.json
+AIData/learning.json
+AIData/memory.json
+AIData/memorytimeline.json
+AIData/notes.json
+AIData/projects.json
+AIData/recallindex.json
+AIData/recent.json
+AIData/relationships.json
+AIData/runtimestate.json
+AIData/specialusers.json
+AIData/tasks.json
+AIData/topics.json
+AIData/tutorial.json
+AIData/userprofile.json
