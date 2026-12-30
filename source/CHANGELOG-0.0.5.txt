@@ -20,11 +20,28 @@ RELEASE CHANGES
 VALIDATION
 ----------
 
-- Clean Node.js 22 dependency install succeeded.
+- Clean Node.js 22.24.0 dependency install succeeded.
 - Project checks passed for 23 JavaScript files and 46 JSON files.
 - All seven focused tests passed.
 - npm audit reported zero vulnerabilities.
-- AIData preparation was run twice; the second run made no JSON changes.
+- AIData preparation was run twice; all 33 JSON files were byte-for-byte
+  unchanged on the second run.
+- The Windows x64 app payload, per-user setup manager, and release ZIP built
+  successfully. The setup manager uses the versioned
+  installer-release\0.0.5 output path.
+- The installer and packaged app are unsigned because no signing certificate
+  is configured.
+
+DEPENDENCY NOTES
+----------------
+
+- Updated the build-time global-agent package to 4.1.11; its bootstrap API
+  remains compatible with @electron/get and this removes the boolean@3.2.0
+  deprecation warning.
+- Deprecation notices remain for inflight@1.0.6, rimraf@2.6.3, and glob@7.2.3
+  in pinned Electron Builder/ASAR and electron-winstaller/temp dependency
+  branches. Replacing these requires unverified major-version overrides;
+  they were left intact. npm audit reports zero vulnerabilities.
 
 FUTURE PLANS
 ------------

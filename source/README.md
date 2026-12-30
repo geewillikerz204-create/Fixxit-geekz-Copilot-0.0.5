@@ -131,6 +131,11 @@ npm test
 npm run dist
 ```
 
+The latest build was verified with Node.js 22.24.0: checks passed for 23
+JavaScript and 46 JSON files, all seven tests passed, and `npm audit` reported
+zero vulnerabilities. Three transitive build-tool deprecation notices remain;
+see the change log for the pinned dependency paths.
+
 ## Electron app
 
 Requirements: Windows, Node.js 22 or later, and npm.
@@ -146,10 +151,10 @@ Build the Windows payload, setup manager, and release ZIP:
 npm run dist
 ```
 
-The custom per-user setup manager is written to
-`installer-release/0.0.5-portable`; the release ZIP and SHA-256 files are written to
-`release/0.0.5`. Configure an already-available provider in Settings. Remote
-provider use may incur charges. Keys are encrypted with Electron's OS-backed
+The custom per-user setup manager is written to `installer-release/0.0.5`;
+the release ZIP and SHA-256 files are written to `release/0.0.5`. Configure an
+already-available provider in Settings. Remote provider use may incur charges.
+Keys are encrypted with Electron's OS-backed
 `safeStorage` and are never returned to the renderer or saved in chat history.
 Conversation data and settings are stored under Electron's per-user
 application-data directory.

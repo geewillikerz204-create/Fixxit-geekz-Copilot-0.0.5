@@ -6,7 +6,7 @@
     "name": "fixxit-geekz-installer"
   },
   "directories": {
-    "output": "installer-release/0.0.5-portable"
+    "output": "installer-release/0.0.5"
   },
   "files": [
     "electron/installer-main.cjs",

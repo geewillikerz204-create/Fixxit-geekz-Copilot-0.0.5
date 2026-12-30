@@ -170,6 +170,11 @@ From the project source directory in PowerShell with Node.js 22 or later:
 
 The release command builds the Windows app payload and custom setup manager,
 creates the 0.0.5 ZIP, and writes adjacent SHA-256 files.
+The custom setup manager is built under installer-release\0.0.5.
+Final verification used Node.js 22.24.0: 23 JavaScript files and 46 JSON
+files passed checks, all seven tests passed, and npm audit found zero
+vulnerabilities. Three transitive build-tool deprecation notices remain;
+their dependency paths are documented in CHANGELOG-0.0.5.txt.
 
 
 SUPPORT AND SAFETY

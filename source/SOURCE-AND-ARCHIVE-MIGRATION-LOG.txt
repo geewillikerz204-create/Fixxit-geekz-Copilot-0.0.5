@@ -8,9 +8,9 @@ MIGRATION RESULT
 The 0.5 source carries the active Electron app, installer, tests, scripts,
 schemas, appearance assets, mascot animations, and collaborator plans. The
 new release is built from this source, not from old compiled installers.
-The portable installer is built into a fresh 0.0.5-portable output directory
-because a previous generated app.asar in the 0.0.5 build output remained
-locked during verification.
+The portable installer is built into the versioned
+installer-release\0.0.5 output directory, separate from the app payload under
+release\0.0.5. This keeps installer output isolated from generated app files.
 
 0.4 ZIP REVIEW
 -------------
