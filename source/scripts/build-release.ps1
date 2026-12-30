@@ -45,12 +45,12 @@ try {
     if (-not (Test-Path -LiteralPath $installerPath -PathType Leaf)) {
         throw "The 0.0.5 installer was not created: $installerPath"
     }
-
     if (Test-Path -LiteralPath $stageRoot) {
         Remove-Item -LiteralPath $stageRoot -Recurse -Force
     }
     New-Item -ItemType Directory -Path $docsPath,$sourceStage | Out-Null
     Copy-Item -LiteralPath $installerPath -Destination $stageRoot
+    Copy-Item -LiteralPath (Join-Path $projectRoot 'scripts\Launch-Fixxit-Geekz-Installer.cmd') -Destination $stageRoot
 
     foreach ($directory in @('electron','schemas','scripts','test','animations','PCG-Assets')) {
         $source = Join-Path $projectRoot $directory

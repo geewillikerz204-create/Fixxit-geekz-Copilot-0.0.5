@@ -1,5 +1,6 @@
 const crypto = require("node:crypto");
-const fs = require("node:fs/promises");
+const nodeFs = process.versions.electron ? require("original-fs") : require("node:fs");
+const fs = nodeFs.promises;
 const os = require("node:os");
 const path = require("node:path");
 const { spawn } = require("node:child_process");
@@ -14,7 +15,7 @@ const COMPONENTS = ["core", "local-ai", "remote-providers", "chat-history"];
 function hashFile(filePath) {
   return new Promise((resolve, reject) => {
     const hash = crypto.createHash("sha256");
-    const stream = require("node:fs").createReadStream(filePath);
+    const stream = nodeFs.createReadStream(filePath);
     stream.on("data", (chunk) => hash.update(chunk));
     stream.once("error", reject);
     stream.once("end", () => resolve(hash.digest("hex")));
@@ -55,6 +56,11 @@ function psLiteral(value) {
   return `'${String(value).replaceAll("'", "''")}'`;
 }
 
+function buildUninstallCommand(installPath) {
+  const managerPath = path.join(installPath, "resources", "Fixxit-Geekz Installer.exe");
+  return `"${managerPath}" --install-path="${installPath}"`;
+}
+
 async function createShortcuts(installPath, executablePath) {
   if (process.platform !== "win32") return;
   const startMenu = path.join(process.env.APPDATA, "Microsoft", "Windows", "Start Menu", "Programs", "Fixxit-Geekz");
@@ -75,7 +81,7 @@ async function writeUninstallRecord(manifest, installPath, executablePath) {
     DisplayVersion: manifest.version,
     Publisher: "Fixxit-Geekz",
     InstallLocation: installPath,
-    UninstallString: `"${executablePath}" --installer --uninstall`,
+    UninstallString: buildUninstallCommand(installPath),
     DisplayIcon: executablePath,
     InstallDate: new Date().toISOString().slice(0, 10).replaceAll("-", ""),
     NoModify: "0",
@@ -134,6 +140,15 @@ async function installFromPayload(installPath, payloadPath, options = {}, onProg
   const existing = await readInstalledManifest(destination);
   if (existing && options.confirmOverwrite !== true) {
     throw new Error(`Version ${existing.version} is already installed here. Confirm overwrite before continuing.`);
+  }
+  if (!existing) {
+    const destinationEntries = await fs.readdir(destination, { withFileTypes: true }).catch((error) => {
+      if (error.code === "ENOENT") return [];
+      throw error;
+    });
+    if (destinationEntries.length > 0) {
+      throw new Error("The installation folder is not empty and has no valid install manifest. Choose an empty, dedicated folder.");
+    }
   }
   if (existing) await createBackup(destination, `before-install-${Date.now()}`);
   const payloadFiles = await collectFiles(payload);
@@ -431,6 +446,7 @@ async function getUpdateHistory(installPath) {
 }
 
 module.exports = {
+  buildUninstallCommand,
   COMPONENTS,
   getInstallState,
   getUpdateHistory,

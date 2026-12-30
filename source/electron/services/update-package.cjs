@@ -1,5 +1,6 @@
 const crypto = require("node:crypto");
-const fs = require("node:fs/promises");
+const nodeFs = process.versions.electron ? require("original-fs") : require("node:fs");
+const fs = nodeFs.promises;
 const os = require("node:os");
 const path = require("node:path");
 const { spawn } = require("node:child_process");
@@ -101,7 +102,7 @@ function psLiteral(value) {
 
 async function hashFile(filePath) {
   const hash = crypto.createHash("sha256");
-  const stream = require("node:fs").createReadStream(filePath);
+  const stream = nodeFs.createReadStream(filePath);
   for await (const chunk of stream) hash.update(chunk);
   return hash.digest("hex");
 }

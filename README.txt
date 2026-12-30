@@ -42,6 +42,10 @@ Fixxit-Geekz Copilot Setup 0.0.5.exe
   Start the per-user setup and maintenance manager. It creates
   install-manifest.json after installation.
 
+Launch-Fixxit-Geekz-Installer.cmd
+  Starts setup with a unique temporary directory beside the extracted ZIP,
+  useful when the Windows TEMP drive is full.
+
 source\electron\
   Electron app, Choppa AI widget, installer, updater, and service source.
 
@@ -99,9 +103,14 @@ SETUP FROM THE DOWNLOADED ZIP
 
 1. Extract Fixxit-Geekz-Copilot-0.0.5.zip to a folder with enough free disk space.
 2. Open the extracted folder.
-3. Run Fixxit-Geekz Copilot Setup 0.0.5.exe to install the chat application.
+3. Run Launch-Fixxit-Geekz-Installer.cmd to install the chat application.
 4. Launch Fixxit-Geekz Copilot from the desktop or Start menu. The manager
    used for safe updates and maintenance is bundled with the application.
+
+Setup temporarily needs approximately 1.2 GB of free space. Extract the ZIP
+to a drive with enough room; the launcher keeps its temporary files beside
+itself and removes only its own temporary directory after the manager closes.
+Running the setup executable directly uses the Windows TEMP and TMP locations.
 
 The setup is unsigned when no Windows code-signing certificate is configured.
 Verify the archive and setup executable before running them. The release
@@ -172,7 +181,7 @@ The release command builds the Windows app payload and custom setup manager,
 creates the 0.0.5 ZIP, and writes adjacent SHA-256 files.
 The custom setup manager is built under source\installer-release\0.0.5.
 Final verification used Node.js 22.24.0: 23 JavaScript files and 46 JSON
-files passed checks, all seven tests passed, and npm audit found zero
+files passed checks, all nine tests passed, and npm audit found zero
 vulnerabilities. Three transitive build-tool deprecation notices remain;
 their dependency paths are documented in CHANGELOG-0.0.5.txt.
 

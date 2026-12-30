@@ -1,4 +1,5 @@
-const fs = require("node:fs/promises");
+const nodeFs = process.versions.electron ? require("original-fs") : require("node:fs");
+const fs = nodeFs.promises;
 const path = require("node:path");
 const { validateRelativePath } = require("./paths.cjs");
 

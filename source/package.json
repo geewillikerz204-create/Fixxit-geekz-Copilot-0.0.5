@@ -11,7 +11,7 @@
   "scripts": {
     "start": "electron .",
     "check": "node scripts/check-project.cjs",
-    "test": "node --test test/*.test.cjs",
+    "test": "node --test",
     "dist:app": "electron-builder --config electron/final-builder.json --win dir",
     "dist:installer": "electron-builder --config electron/installer-builder.json --win portable",
     "dist": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-release.ps1"

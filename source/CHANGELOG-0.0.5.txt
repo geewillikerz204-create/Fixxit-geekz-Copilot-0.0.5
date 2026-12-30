@@ -16,13 +16,22 @@ RELEASE CHANGES
 - Added collaborator handoffs for Designer, Choppa AI shared communications,
   Flasher, and Fixxit-Geekz Database Management.
 - Added a 0.0.5 app and collaborator roadmap blueprint.
+- Corrected the Windows uninstall registry command to launch the bundled
+  installer manager and open at the installed location.
+- Prevented installation from overwriting non-empty folders without a valid
+  Fixxit-Geekz install manifest.
+- Fixed EISDIR failures by using Electron's unpatched filesystem API for
+  physical install, update, backup, and repair operations on app.asar files.
+- Added a same-drive installer launcher for machines whose Windows TEMP drive
+  lacks the setup's approximately 1.2 GB temporary space requirement.
 
 VALIDATION
 ----------
 
 - Clean Node.js 22.24.0 dependency install succeeded.
 - Project checks passed for 23 JavaScript files and 46 JSON files.
-- All seven focused tests passed.
+- All nine tests passed, including app.asar hashing/repair coverage, uninstall
+  manager launch, and protection of untracked installation folders.
 - npm audit reported zero vulnerabilities.
 - AIData preparation was run twice; all 33 JSON files were byte-for-byte
   unchanged on the second run.

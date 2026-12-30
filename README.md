@@ -38,6 +38,7 @@ After extracting the ZIP:
 | Need | Location |
 |---|---|
 | Install the desktop app | `Fixxit-Geekz Copilot Setup 0.0.5.exe` |
+| Launch when the Windows temp drive is full | `Launch-Fixxit-Geekz-Installer.cmd` |
 | Update and maintenance manager | Bundled in the installed app; records `install-manifest.json` |
 | AI-Core configuration | `source/AIData/ai-core.json` |
 | Agent definitions | `source/AIData/agents/` |
@@ -65,9 +66,15 @@ Runtime locations on Windows:
 
 1. Extract `Fixxit-Geekz-Copilot-0.0.5.zip` to a folder with enough free disk space.
 2. Open the extracted folder.
-3. Run `Fixxit-Geekz Copilot Setup 0.0.5.exe` to install the chat application.
+3. Run `Launch-Fixxit-Geekz-Installer.cmd` to install the chat application.
 4. Launch `Fixxit-Geekz Copilot` from the desktop or Start menu. The installer
    manager is bundled with the app and is used for safe updates and maintenance.
+
+The setup temporarily needs approximately 1.2 GB of free space. The launcher
+uses a unique temporary directory beside itself, so the extracted ZIP should
+be on a drive with enough free space. It waits for the manager to close and
+cleans up only its own temporary directory. Running the setup executable
+directly uses the Windows `TEMP` and `TMP` locations instead.
 
 The setup is unsigned if no Windows code-signing certificate is configured.
 Verify the downloaded archive and setup executable before running them.
@@ -132,7 +139,7 @@ npm run dist
 ```
 
 The latest build was verified with Node.js 22.24.0: checks passed for 23
-JavaScript and 46 JSON files, all seven tests passed, and `npm audit` reported
+JavaScript and 46 JSON files, all nine tests passed, and `npm audit` reported
 zero vulnerabilities. Three transitive build-tool deprecation notices remain;
 see the change log for the pinned dependency paths.
 
